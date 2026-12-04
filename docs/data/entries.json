@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-11-23",
+  "updated": "2026-12-04",
   "officialVideos": {
     "trailer1": {
       "label": "Rockstar Trailer 1",
@@ -1067,7 +1067,7 @@
       "tier": "official_promo",
       "appearance": "Rockstar Games + Atlantic Records announcement (17 Sep 2026); album released 20 Nov 2026; Deluxe Edition released 23 Nov 2026",
       "appearanceKey": "the_album",
-      "note": "Album product row. The standard album has 34 original tracks. The Deluxe Edition adds 23 bonus tracks (tracks 35 to 57), all listed on the official GTA VI music page. Rockstar released the album on 20 Nov 2026 and the Deluxe Edition on 23 Nov 2026. Physical CD/vinyl at gtavi-thealbum.com. Not a radio cue.",
+      "note": "Album product row. The standard album has 34 original tracks. The Deluxe Edition adds 27 bonus tracks (tracks 35 to 61), all listed on the official GTA VI music page. Rockstar released the album on 20 Nov 2026 and the Deluxe Edition on 23 Nov 2026. The music page originally listed 23 bonus tracks (35 to 57). Physical CD/vinyl at gtavi-thealbum.com. Not a radio cue.",
       "sources": [
         {
           "label": "Rockstar Games on X, The Album release post (primary)",
@@ -1112,6 +1112,10 @@
         {
           "label": "Apple Music deluxe album",
           "url": "https://music.apple.com/us/album/grand-theft-auto-vi-the-album-deluxe-edition/6837496123"
+        },
+        {
+          "label": "Apple Music deluxe album (61-track edition)",
+          "url": "https://music.apple.com/us/album/grand-theft-auto-vi-the-album-deluxe-edition/6839091071"
         }
       ]
     },
@@ -3605,6 +3609,174 @@
         {
           "label": "Apple Music track",
           "url": "https://music.apple.com/us/album/welcome-to-leonida/6837496123?i=6837497996"
+        }
+      ]
+    },
+    {
+      "id": "album-100-gecs-sensimilla",
+      "artists": [
+        "100 gecs"
+      ],
+      "track": "Sensimilla",
+      "year": 2026,
+      "tier": "official_promo",
+      "appearance": "The Album (Deluxe Edition), track 58",
+      "appearanceKey": "the_album",
+      "albumTrack": 58,
+      "spotifyTrackId": "06YAcjQVoARrZ8VtLtQSeG",
+      "youtubeVideoId": "tVZ81eL_pQI",
+      "appleMusicUrl": "https://music.apple.com/us/album/sensimilla/6839091071?i=6839092991",
+      "note": "Rockstar lists Sensimilla as track 58 on The Album (Deluxe Edition) on the official GTA VI music page. Official Atlantic visualizer and Spotify track.",
+      "sources": [
+        {
+          "label": "Rockstar Games, GTA VI music page",
+          "url": "https://www.rockstargames.com/VI/music"
+        },
+        {
+          "label": "Official Linkfire hub (The Album Deluxe Edition, linked from the GTA VI music page)",
+          "url": "https://gtavi-thealbum.lnk.to/deluxeedition"
+        },
+        {
+          "label": "Official Linkfire hub (this track, linked from the GTA VI music page)",
+          "url": "https://gtavi-thealbum.lnk.to/sensimilla"
+        },
+        {
+          "label": "Official Spotify track",
+          "url": "https://open.spotify.com/track/06YAcjQVoARrZ8VtLtQSeG"
+        },
+        {
+          "label": "Atlantic Records YouTube (official video)",
+          "url": "https://www.youtube.com/watch?v=tVZ81eL_pQI"
+        },
+        {
+          "label": "Apple Music track",
+          "url": "https://music.apple.com/us/album/sensimilla/6839091071?i=6839092991"
+        }
+      ]
+    },
+    {
+      "id": "album-favored-nations-there-is-only-us",
+      "artists": [
+        "Favored Nations"
+      ],
+      "track": "There Is Only Us",
+      "year": 2026,
+      "tier": "official_promo",
+      "appearance": "The Album (Deluxe Edition), track 59",
+      "appearanceKey": "the_album",
+      "albumTrack": 59,
+      "spotifyTrackId": "02K6Pv2HRLiqABxz2BgtCO",
+      "youtubeVideoId": "HglP76-o7N8",
+      "appleMusicUrl": "https://music.apple.com/us/album/there-is-only-us/6839091071?i=6839093086",
+      "note": "Rockstar lists There Is Only Us as track 59 on The Album (Deluxe Edition) on the official GTA VI music page. Official Atlantic visualizer and Spotify track.",
+      "sources": [
+        {
+          "label": "Rockstar Games, GTA VI music page",
+          "url": "https://www.rockstargames.com/VI/music"
+        },
+        {
+          "label": "Official Linkfire hub (The Album Deluxe Edition, linked from the GTA VI music page)",
+          "url": "https://gtavi-thealbum.lnk.to/deluxeedition"
+        },
+        {
+          "label": "Official Linkfire hub (this track, linked from the GTA VI music page)",
+          "url": "https://gtavi-thealbum.lnk.to/thereisonlyus"
+        },
+        {
+          "label": "Official Spotify track",
+          "url": "https://open.spotify.com/track/02K6Pv2HRLiqABxz2BgtCO"
+        },
+        {
+          "label": "Atlantic Records YouTube (official video)",
+          "url": "https://www.youtube.com/watch?v=HglP76-o7N8"
+        },
+        {
+          "label": "Apple Music track",
+          "url": "https://music.apple.com/us/album/there-is-only-us/6839091071?i=6839093086"
+        }
+      ]
+    },
+    {
+      "id": "album-alex-frankel-playa-rosa",
+      "artists": [
+        "Alex Frankel"
+      ],
+      "track": "Playa Rosa",
+      "year": 2026,
+      "tier": "official_promo",
+      "appearance": "The Album (Deluxe Edition), track 60",
+      "appearanceKey": "the_album",
+      "albumTrack": 60,
+      "spotifyTrackId": "0Qakv3PAcXH9xurfbJzaJR",
+      "youtubeVideoId": "lBsBxOSvMT4",
+      "appleMusicUrl": "https://music.apple.com/us/album/playa-rosa/6839091071?i=6839093104",
+      "note": "Rockstar lists Playa Rosa as track 60 on The Album (Deluxe Edition) on the official GTA VI music page. Official Atlantic visualizer and Spotify track.",
+      "sources": [
+        {
+          "label": "Rockstar Games, GTA VI music page",
+          "url": "https://www.rockstargames.com/VI/music"
+        },
+        {
+          "label": "Official Linkfire hub (The Album Deluxe Edition, linked from the GTA VI music page)",
+          "url": "https://gtavi-thealbum.lnk.to/deluxeedition"
+        },
+        {
+          "label": "Official Linkfire hub (this track, linked from the GTA VI music page)",
+          "url": "https://gtavi-thealbum.lnk.to/playarosa"
+        },
+        {
+          "label": "Official Spotify track",
+          "url": "https://open.spotify.com/track/0Qakv3PAcXH9xurfbJzaJR"
+        },
+        {
+          "label": "Atlantic Records YouTube (official video)",
+          "url": "https://www.youtube.com/watch?v=lBsBxOSvMT4"
+        },
+        {
+          "label": "Apple Music track",
+          "url": "https://music.apple.com/us/album/playa-rosa/6839091071?i=6839093104"
+        }
+      ]
+    },
+    {
+      "id": "album-joe-armon-jones-hotel-alphonso",
+      "artists": [
+        "Joe Armon-Jones"
+      ],
+      "track": "Hotel Alphonso",
+      "year": 2026,
+      "tier": "official_promo",
+      "appearance": "The Album (Deluxe Edition), track 61",
+      "appearanceKey": "the_album",
+      "albumTrack": 61,
+      "spotifyTrackId": "7a1n0Ywe4SpXdpF84Jsa0T",
+      "youtubeVideoId": "xS81M6Yhezw",
+      "appleMusicUrl": "https://music.apple.com/us/album/hotel-alphonso/6839091071?i=6839093110",
+      "note": "Rockstar lists Hotel Alphonso as track 61 on The Album (Deluxe Edition) on the official GTA VI music page. Official Atlantic visualizer and Spotify track.",
+      "sources": [
+        {
+          "label": "Rockstar Games, GTA VI music page",
+          "url": "https://www.rockstargames.com/VI/music"
+        },
+        {
+          "label": "Official Linkfire hub (The Album Deluxe Edition, linked from the GTA VI music page)",
+          "url": "https://gtavi-thealbum.lnk.to/deluxeedition"
+        },
+        {
+          "label": "Official Linkfire hub (this track, linked from the GTA VI music page)",
+          "url": "https://gtavi-thealbum.lnk.to/HotelAlphonso"
+        },
+        {
+          "label": "Official Spotify track",
+          "url": "https://open.spotify.com/track/7a1n0Ywe4SpXdpF84Jsa0T"
+        },
+        {
+          "label": "Atlantic Records YouTube (official video)",
+          "url": "https://www.youtube.com/watch?v=xS81M6Yhezw"
+        },
+        {
+          "label": "Apple Music track",
+          "url": "https://music.apple.com/us/album/hotel-alphonso/6839091071?i=6839093110"
         }
       ]
     },

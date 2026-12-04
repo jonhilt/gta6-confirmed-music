@@ -122,7 +122,8 @@ function formatCueLine(entry, data) {
   if (key === "extendedLook") slot = "Extended Look · 27 Aug 2026";
   if (key === "the_album") {
     const albumTrack = Number(entry.albumTrack);
-    if (Number.isFinite(albumTrack) && albumTrack >= 35) slot = "The Album (Deluxe Edition) · 23 Nov 2026";
+    if (Number.isFinite(albumTrack) && albumTrack >= 58) slot = "The Album (Deluxe Edition) · 30 Nov 2026";
+    else if (Number.isFinite(albumTrack) && albumTrack >= 35) slot = "The Album (Deluxe Edition) · 23 Nov 2026";
     else if (entry.id === "album-gta-vi-the-album") slot = "The Album · 20 Nov 2026 / Deluxe Edition · 23 Nov 2026";
     else slot = "The Album · 20 Nov 2026";
   }
@@ -774,7 +775,7 @@ function render(data, state, options = {}) {
       const deluxeHtml = deluxe.length
         ? `<div class="subsection">
               <h3 class="subsection-title">Deluxe Edition</h3>
-              <p class="subsection-copy">Tracks 35 to 57, released 23 Nov 2026.</p>
+              <p class="subsection-copy">Tracks 35 to 61. First 23 released 23 Nov 2026; 58 to 61 added 30 Nov 2026.</p>
               <div class="index-list">${renderAlbumRows(deluxe)}</div>
             </div>`
         : "";

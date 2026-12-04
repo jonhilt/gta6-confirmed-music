@@ -234,8 +234,8 @@ test('Rockstar album singles replace leak rows, alias old hashes, and hide the e
   const c = setup({ stubRender: false });
   const leaks = c.data.entries.filter((e) => e.tier === 'unconfirmed_leak');
   assert.equal(leaks.length, 0);
-  assert.equal(c.data.entries.length, 101);
-  assert.equal(c.data.entries.filter((e) => e.tier !== 'unconfirmed_leak').length, 101);
+  assert.equal(c.data.entries.length, 105);
+  assert.equal(c.data.entries.filter((e) => e.tier !== 'unconfirmed_leak').length, 105);
   const catalog = JSON.stringify(c.data);
   assert.equal(catalog.includes('ItsNotDistinct'), false);
   assert.equal(catalog.includes('2107998030536527892'), false);
@@ -271,7 +271,7 @@ test('Rockstar album singles replace leak rows, alias old hashes, and hide the e
   assert.match(html, /row-action--play/);
   assert.doesNotMatch(html, /ItsNotDistinct/);
   assert.equal(c.nodes.get('.tier-key--leak').hidden, true);
-  assert.match(c.nodes.get('#hero-kicker').textContent, /101 entries/);
+  assert.match(c.nodes.get('#hero-kicker').textContent, /105 entries/);
   c.location.hash = '#leak-fuerza-regida-suzuki';
   const suzukiHash = vm.runInContext('applyCatalogHash(data, state)', c);
   assert.equal(suzukiHash.scrollTo, 'ar-fuerza-regida-suzuki');
@@ -582,7 +582,7 @@ test('Tove Lo Blood In Your Eyes is an Album official promo single with Atlantic
   const flower = c.data.entries.find((e) => e.id === 't3-flower-in-a-hurricane');
   assert.ok(entry);
   assert.ok(flower);
-  assert.equal(c.data.updated, '2026-11-23');
+  assert.equal(c.data.updated, '2026-12-04');
   assert.deepEqual(Object.keys(c.data.officialVideos), ['trailer1', 'trailer2', 'extendedLook', 'trailer3']);
   assert.equal(JSON.stringify(c.data.officialVideos).includes('_yl5ELcmugI'), false);
   assert.equal(JSON.stringify(c.data.officialVideos).includes('TIPlpDAsfWo'), false);
@@ -709,6 +709,10 @@ const THE_ALBUM_SECTION_ORDER = [
   'album-overmono-eighty-eight-comet',
   'album-overmono-banshee',
   'album-overmono-welcome-to-leonida',
+  'album-100-gecs-sensimilla',
+  'album-favored-nations-there-is-only-us',
+  'album-alex-frankel-playa-rosa',
+  'album-joe-armon-jones-hotel-alphonso',
 ];
 
 test('The Album section follows track order, keeps Flower under Trailers, and splits Deluxe Edition', () => {
@@ -725,7 +729,7 @@ test('The Album section follows track order, keeps Flower under Trailers, and sp
   assert.doesNotMatch(album, /id="t3-flower-in-a-hurricane"/);
   assert.match(trailers, /id="t3-flower-in-a-hurricane"/);
   assert.match(album, /<h3 class="subsection-title">Deluxe Edition<\/h3>/);
-  assert.match(album, /Tracks 35 to 57, released 23 Nov 2026/);
+  assert.match(album, /Tracks 35 to 61. First 23 released 23 Nov 2026; 58 to 61 added 30 Nov 2026/);
   const justice = c.data.entries.find((e) => e.id === 'album-justice-starting-from-zero');
   const deluxeFirst = c.data.entries.find((e) => e.id === 'album-travis-scott-burn-this-shit-down');
   const product = c.data.entries.find((e) => e.id === 'album-gta-vi-the-album');
@@ -734,9 +738,11 @@ test('The Album section follows track order, keeps Flower under Trailers, and sp
   assert.equal(product.albumTrack, undefined);
   const justiceCue = vm.runInContext("formatCueLine(data.entries.find(e => e.id === 'album-justice-starting-from-zero'), data)", c);
   const deluxeCue = vm.runInContext("formatCueLine(data.entries.find(e => e.id === 'album-travis-scott-burn-this-shit-down'), data)", c);
+  const lateDeluxeCue = vm.runInContext("formatCueLine(data.entries.find(e => e.id === 'album-100-gecs-sensimilla'), data)", c);
   const productCue = vm.runInContext("formatCueLine(data.entries.find(e => e.id === 'album-gta-vi-the-album'), data)", c);
   assert.equal(justiceCue, 'The Album · 20 Nov 2026');
   assert.equal(deluxeCue, 'The Album (Deluxe Edition) · 23 Nov 2026');
+  assert.equal(lateDeluxeCue, 'The Album (Deluxe Edition) · 30 Nov 2026');
   assert.equal(productCue, 'The Album · 20 Nov 2026 / Deluxe Edition · 23 Nov 2026');
   assert.match(album, /including the Deluxe Edition/);
   assert.doesNotMatch(album, /debut singles/);
@@ -764,11 +770,74 @@ test('album sources stay on primary Rockstar and storefront links, not news aggr
   assert.equal(sharedUrls.includes('https://gtavi-thealbum.lnk.to/gtavithealbum'), true);
   assert.equal(sharedUrls.includes('https://gtavi-thealbum.lnk.to/deluxeedition'), true);
   const albumRows = c.data.entries.filter((e) => e.appearanceKey === 'the_album');
-  assert.equal(albumRows.length, 57);
+  assert.equal(albumRows.length, 61);
   for (const entry of albumRows) {
     for (const source of entry.sources || []) {
       assert.equal(blocked.test(source.url), false, `${entry.id} ${source.url}`);
     }
   }
 });
+
+const LATE_DELUXE_IDS = [
+  'album-100-gecs-sensimilla',
+  'album-favored-nations-there-is-only-us',
+  'album-alex-frankel-playa-rosa',
+  'album-joe-armon-jones-hotel-alphonso',
+];
+const DELUXE_23_NOV_POST = 'https://x.com/RockstarGames/status/2124867612450386302';
+
+test('Deluxe tracks 58 to 61 sit after Welcome to Leonida and do not cite the 23 Nov Deluxe X post', () => {
+  const c = setup({ stubRender: false });
+  const ids = c.data.entries.map((e) => e.id);
+  const welcome = ids.indexOf('album-overmono-welcome-to-leonida');
+  const realDimez = ids.indexOf('rs-real-dimez');
+  assert.equal(welcome >= 0, true);
+  assert.equal(realDimez >= 0, true);
+  assert.deepEqual(ids.slice(welcome + 1, welcome + 5), LATE_DELUXE_IDS);
+  assert.equal(ids[welcome + 5], 'rs-real-dimez');
+  const expected = [
+    { id: 'album-100-gecs-sensimilla', albumTrack: 58, artists: ['100 gecs'], track: 'Sensimilla' },
+    { id: 'album-favored-nations-there-is-only-us', albumTrack: 59, artists: ['Favored Nations'], track: 'There Is Only Us' },
+    { id: 'album-alex-frankel-playa-rosa', albumTrack: 60, artists: ['Alex Frankel'], track: 'Playa Rosa' },
+    { id: 'album-joe-armon-jones-hotel-alphonso', albumTrack: 61, artists: ['Joe Armon-Jones'], track: 'Hotel Alphonso' },
+  ];
+  for (const spec of expected) {
+    const entry = c.data.entries.find((e) => e.id === spec.id);
+    assert.ok(entry, spec.id);
+    assert.equal(entry.albumTrack, spec.albumTrack);
+    assert.equal(entry.appearanceKey, 'the_album');
+    assert.equal(entry.tier, 'official_promo');
+    assert.deepEqual(entry.artists, spec.artists);
+    assert.equal(entry.track, spec.track);
+    assert.equal(entry.appearance, `The Album (Deluxe Edition), track ${spec.albumTrack}`);
+    const urls = (entry.sources || []).map((source) => source.url);
+    assert.equal(urls.includes(DELUXE_23_NOV_POST), false, spec.id);
+    const blob = JSON.stringify(entry);
+    assert.equal(blob.includes(DELUXE_23_NOV_POST), false, spec.id);
+    assert.equal(blob.includes('\u2014'), false, spec.id);
+  }
+  const album = catalogSectionChunk(vm.runInContext(`(() => {
+    state.tier = 'all';
+    state.query = '';
+    render(data, state);
+    return document.querySelector('#catalog').innerHTML;
+  })()`, c), 'tier-the_album', 'tier-radio');
+  const deluxeIds = catalogRowIds(album).slice(-4);
+  assert.deepEqual(deluxeIds, LATE_DELUXE_IDS);
+  const product = c.data.entries.find((e) => e.id === 'album-gta-vi-the-album');
+  assert.match(product.note, /27 bonus tracks \(tracks 35 to 61\)/);
+  assert.equal(
+    (product.sources || []).some((source) => source.url === 'https://music.apple.com/us/album/grand-theft-auto-vi-the-album-deluxe-edition/6839091071'),
+    true
+  );
+  assert.equal(
+    (product.sources || []).some((source) => source.url === 'https://open.spotify.com/album/2O7j5mKjiyJRLNUo4RZKzs'),
+    true
+  );
+  assert.equal(
+    (product.sources || []).some((source) => source.url === 'https://music.apple.com/us/album/grand-theft-auto-vi-the-album-deluxe-edition/6837496123'),
+    true
+  );
+});
+
 
